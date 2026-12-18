@@ -1,7 +1,7 @@
 /* Ferramentaria TAH9 · service worker
    Guarda só os arquivos desta página (abertura, ícones). O sistema em si (Google Apps Script) nunca é guardado:
    os dados vêm sempre da planilha, ao vivo. Ao mudar qualquer arquivo daqui, aumente o número de VERSAO. */
-const VERSAO = 'ferramentaria-casca-v1';
+const VERSAO = 'ferramentaria-casca-v2';
 const ARQUIVOS = [
   './', './index.html', './app.js', './manifest.webmanifest', './favicon.ico',
   './icones/icone.svg', './icones/icone-192.png', './icones/icone-512.png',
