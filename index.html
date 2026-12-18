@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ferramentaria</title>
+<meta name="description" content="Ferramentaria TAH9 · Parque de Material Aeronáutico de São Paulo · Linha de Manutenção">
+<meta name="theme-color" content="#0b3d6e">
+<meta name="referrer" content="no-referrer">
+<!-- Segurança: esta página só carrega os próprios arquivos e só mostra o sistema do Google Apps Script -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://script.google.com https://*.google.com https://*.googleusercontent.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ferramentaria">
+<style>
+  /* Mesmas cores e medidas da tela de login do sistema (Index.html), para a abertura emendar sem "piscar" */
+  :root{--a:#0b3d6e;--b:#e8890c}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:#061a31;overflow:hidden}
+  body{font-family:'Segoe UI',Arial;color:#fff}
+  [hidden]{display:none!important}
+  #sistema{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#061a31}
+  .login{--lat:clamp(300px,32vw,480px);position:fixed;inset:0;z-index:20;display:grid;grid-template-columns:var(--lat) minmax(0,1fr);
+    align-items:center;overflow:auto;background:radial-gradient(ellipse at 66% 50%,#1b4f86 0%,#0b2a4d 60%,#061a31 100%);transition:opacity .35s}
+  .login.saindo{opacity:0;pointer-events:none}
+  .marca{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:32px clamp(24px,3vw,48px);
+    background:linear-gradient(90deg,#04101fee,#06152acc);border-right:1px solid #ffffff22;color:#fff}
+  .marca h1{margin:0;font-size:clamp(30px,3vw,46px);line-height:1.05}
+  .marca p.sub{margin:0 0 26px;font-size:clamp(14px,1.1vw,17px);font-weight:600;opacity:.9;line-height:1.4}
+  .slogan{margin:44px 0 0;padding:4px 0 4px 16px;border-left:5px solid var(--b);color:#fff;font-size:clamp(20px,1.9vw,28px);font-weight:800;
+    letter-spacing:.04em;line-height:1.2;user-select:none}
+  .estado{justify-self:center;text-align:center;padding:24px;max-width:460px}
+  .roda{width:46px;height:46px;margin:0 auto 16px;border-radius:50%;border:4px solid #ffffff2e;border-top-color:var(--b);animation:gira .9s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .estado p{margin:0;font-size:16px;font-weight:600;opacity:.92;line-height:1.45}
+  .estado small{display:block;margin-top:8px;font-size:13px;opacity:.7}
+  .acesso{margin:22px 0 0;padding:12px 24px;font-size:16px;border:0;border-radius:12px;background:var(--b);color:#fff;font-weight:600;cursor:pointer;
+    box-shadow:0 8px 24px #0006;transition:transform .15s,box-shadow .15s;font-family:inherit}
+  .acesso:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0008} .acesso:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .erro .roda{display:none}
+  /* telas estreitas: igual ao sistema (faixa no topo) */
+  @media(max-width:860px){.login{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .marca{align-self:start;border-right:0;border-bottom:1px solid #ffffff22;padding:20px 24px}
+    .marca h1{font-size:30px}.slogan{font-size:19px;margin-top:14px}}
+</style>
+</head>
+<body>
+<iframe id="sistema" title="Ferramentaria" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+
+<div id="abertura" class="login" role="status" aria-live="polite">
+  <div class="marca">
+    <p class="sub">Parque de Material Aeronáutico de São Paulo<br>Linha de Manutenção</p>
+    <h1>🛠 Ferramentaria</h1>
+    <p class="slogan">ZELO NO HANGAR,<br>SEGURANÇA NO AR.</p>
+  </div>
+  <div id="estado" class="estado">
+    <div class="roda" aria-hidden="true"></div>
+    <p id="texto">Abrindo o sistema...</p>
+    <small id="detalhe"></small>
+    <button id="tentar" class="acesso" hidden>Tentar novamente <span aria-hidden="true">↻</span></button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
